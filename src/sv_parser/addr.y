@@ -39,10 +39,17 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 /* sv_util */
 #include "src/sv_util/util.h"
 
+/* addr.h needs forward declaration of sieve2_context */
+struct sieve2_context;
+
 /* sv_parser */
 #include "addr.h"
 #include "addrinc.h"
-#include "addr-lex.h"
+
+typedef struct yy_buffer_state *YY_BUFFER_STATE;
+YY_BUFFER_STATE libsieve_addr_scan_string(const char *, void *);
+void libsieve_addr_delete_buffer(YY_BUFFER_STATE, void *);
+
 extern YY_DECL;
 static void libsieve_addrappend(struct sieve2_context *context);
 static struct address *libsieve_addrstructcopy(struct sieve2_context *context);
